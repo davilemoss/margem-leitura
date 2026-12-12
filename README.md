@@ -20,9 +20,7 @@ python3 biblioteca.py
 
 Isso cria o `biblioteca.db` na primeira vez — já com um tutorial em 6 cards
 na fila, ensinando a usar a biblioteca na própria fila (exclua conforme for
-pegando o jeito) — sobe o servidor local e abre o navegador em:
-
-http://127.0.0.1:8765
+pegando o jeito).
 
 Para parar: `Ctrl+C` no terminal.
 
@@ -66,7 +64,7 @@ quando há. **+ Adicionar à fila** salva na biblioteca já preenchido, sem
 duplicar o que já existe (confere DOI e título).
 
 - Como saber se a chave pegou: o selo ao lado do título da caixa de busca
-  mostra **🔑 chave da API ativa** quando a chave do `.env` foi carregada
+  mostra **🔑 Chave da API ativa** quando a chave do `.env` foi carregada
   (ou "sem chave — limite compartilhado"). Se a chave estiver errada, a
   busca avisa que ela foi recusada em vez de cair para o fallback. E
   resultado vindo do Semantic Scholar não tem selo de fonte; "via
