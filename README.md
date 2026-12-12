@@ -55,18 +55,6 @@ do próprio PC.
   progresso, utilidade, anotações, ideias que ficam e dúvidas abertas
 - Exportar/importar JSON só como backup opcional
 
-## Publicar o código no GitHub
-
-Suba `biblioteca.py`, `logo.png`, `wordmark.png`, `banner.png`, este `README.md`, o `.gitignore` e o `.env.example`.
-O `biblioteca.db` e o `.env` ficam de fora de propósito (o `.gitignore`
-cuida disso): um é a biblioteca pessoal de quem roda, o outro é a chave da
-API. Quem clonar o repo roda `python3 biblioteca.py` e ganha a própria
-biblioteca local, independente, com o tutorial na fila.
-
-Se um dia a ideia virar uma biblioteca compartilhada entre várias pessoas,
-aí sim vale migrar o backend para um host Python (Render, Railway, Fly.io)
-com Postgres — o desenho das tabelas aqui já serve de base.
-
 ## Descobrir artigos (Semantic Scholar)
 
 No topo da página, a caixa **Descobrir no Semantic Scholar** busca na API
