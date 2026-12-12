@@ -46,9 +46,8 @@ duplicar o que já existe (confere DOI e título).
 
 - Como saber se a chave pegou: o selo ao lado do título da caixa de busca mostra **🔑 Chave da API ativa** quando a chave do `.env` foi carregada (ou "sem chave — limite compartilhado"). Se a chave estiver errada, a busca avisa que ela foi recusada em vez de cair para o fallback. E resultado vindo do Semantic Scholar não tem selo de fonte; "via  OpenAlex"/"via Crossref" significa que o fallback entrou. 
 - Funciona sem chave nenhuma. Sem chave, o limite de buscas é compartilhado e o Semantic Scholar às vezes responde 429; nesse caso a busca cai automaticamente para o OpenAlex e, em último caso, para o Crossref, com a fonte marcada no resultado ("via OpenAlex" / "via Crossref").
-- Para usar só o Semantic Scholar com limite próprio, peça uma chave gratuita em https://www.semanticscholar.org/product/api, copie o `.env.example` para `.env` (na mesma pasta do script) e coloque a chave nele: `SEMANTIC_SCHOLAR_API_KEY=sua_chave`. Também funciona definir a variável de ambiente de mesmo nome. A chave mora só no `.env` local
-  (fora do Git) — nunca cole dentro do código nem suba para o GitHub.
-- No terminal: `python3 biblioteca.py --s2-search "eddy covariance cerrado"` (ou um DOI) imprime os resultados sem subir o servidor; `--s2-limit N` controla quantos.
+- Para usar só o Semantic Scholar com limite próprio, peça uma chave gratuita em https://www.semanticscholar.org/product/api, copie o `.env.example` para `.env` (na mesma pasta do script) e coloque a chave nele: `SEMANTIC_SCHOLAR_API_KEY=sua_chave`. Também funciona definir a variável de ambiente de mesmo nome.
+- No terminal: `python3 biblioteca.py --s2-search "artigo propsto"` (ou um DOI) imprime os resultados sem subir o servidor; `--s2-limit N` controla quantos.
 
 ## BibTeX (ponte com o artigo)
 
