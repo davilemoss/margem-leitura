@@ -1,4 +1,4 @@
-<p align="center"><img src="banner.png" alt="Margem" width="720"></p>
+<p align="center"><img src="banner.jpg" alt="Margem" width="720"></p>
 
 # Margem
 
