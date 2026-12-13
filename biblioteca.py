@@ -810,6 +810,11 @@ HTML = r"""<!DOCTYPE html>
   .drag-handle:active { cursor:grabbing; }
   .pos-input { width:64px; font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
   .meta { color:var(--muted); font-size:14px; margin-bottom:8px; }
+  .authors { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .authors.expanded { display:block; -webkit-line-clamp:unset; }
+  .authors-toggle { display:none; margin-top:4px; padding:2px 10px; border:1px solid var(--line); border-radius:999px; background:var(--badge-bg); color:var(--badge-ink); font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+  .authors-toggle.visible { display:inline-block; }
+  .badges { margin-bottom:8px; }
   .badge { display:inline-block; padding:2px 8px; border-radius:999px; background:var(--badge-bg); color:var(--badge-ink); font-size:12px; font-weight:600; margin-right:6px; }
   .badge.lendo { background:var(--badge-lendo-bg); color:var(--badge-lendo-ink); }
   .badge.lido { background:var(--badge-lido-bg); color:var(--badge-lido-ink); }
@@ -951,12 +956,14 @@ function render() {
   else if (sort === "titulo") shown = [...shown].sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
   $("list").innerHTML = shown.length ? shown.map(m => `
     <article class="card" data-id="${m.id}" ondragover="dragOver(event)" ondragleave="this.classList.remove('drop-before')" ondrop="dropOn(event, ${m.id})">
-      <span class="badge ${esc(m.status)}">${esc(statusLabel[m.status] || m.status)}</span>
-      <span class="badge">${esc(m.type)}</span>
-      ${m.theme ? `<span class="badge">${esc(m.theme)}</span>` : ""}
-      ${queuePos.get(m.id) === 1 ? `<span class="badge">★ Principal agora</span>` : ""}
       <h2><span class="drag-handle" draggable="true" title="Arrastar para reordenar na fila" ondragstart="dragStart(event, ${m.id})" ondragend="dragEnd(event)">⠿</span>${queuePos.get(m.id)}. ${esc(m.title)}</h2>
-      <div class="meta">${esc([m.authors, m.year, m.project].filter(Boolean).join(" · "))}</div>
+      <div class="badges">
+        <span class="badge ${esc(m.status)}">${esc(statusLabel[m.status] || m.status)}</span>
+        <span class="badge">${esc(m.type)}</span>
+        ${m.theme ? `<span class="badge">${esc(m.theme)}</span>` : ""}
+        ${queuePos.get(m.id) === 1 ? `<span class="badge">★ Principal agora</span>` : ""}
+      </div>
+      <div class="meta">${m.authors ? `<span class="authors">${esc(m.authors)}</span><button type="button" class="authors-toggle" onclick="toggleAuthors(this)">ler mais</button>` : ""}${[m.year, m.project].filter(Boolean).length ? `<div>${esc([m.year, m.project].filter(Boolean).join(" · "))}</div>` : ""}</div>
       ${m.progress ? `<div class="meta">Progresso: ${esc(m.progress)}%</div>` : ""}
       ${m.usefulness ? `<div class="meta">Utilidade: ${"★".repeat(m.usefulness)}${"☆".repeat(5 - m.usefulness)}</div>` : ""}
       ${m.notes ? `<p class="notes">${esc(m.notes)}</p>` : ""}
@@ -978,7 +985,16 @@ function render() {
       </div>
     </article>`).join("")
     : `<div class="empty">Nada por aqui com esses filtros.</div>`;
+  document.querySelectorAll(".authors").forEach(el => {
+    const btn = el.nextElementSibling;
+    if (btn && el.scrollHeight > el.clientHeight + 2) btn.classList.add("visible");
+  });
 }
+window.toggleAuthors = btn => {
+  const el = btn.previousElementSibling;
+  const open = el.classList.toggle("expanded");
+  btn.textContent = open ? "ler menos" : "ler mais";
+};
 async function api(path, method, body) {
   const r = await fetch(path, {method, headers:{"Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
   if (!r.ok) { const e = await r.json().catch(() => ({})); alert(e.error || "Erro ao salvar."); throw new Error("api"); }
