@@ -14,7 +14,7 @@ Requer só Python 3 (nenhuma dependência externa).
 python3 biblioteca.py
 ```
 
-Isso cria o `biblioteca.db` na primeira vez — já com um tutorial em 6 card na fila, ensinando a usar a biblioteca na própria fila (exclua conforme for pegando o jeito).
+Isso cria o `biblioteca.db` na primeira vez — já com um tutorial em 5 card na fila, ensinando a usar a biblioteca na própria fila (exclua conforme for pegando o jeito).
 
 Para parar: `Ctrl+C` no terminal.
 

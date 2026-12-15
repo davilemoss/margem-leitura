@@ -121,13 +121,6 @@ SEED = [
         "project": "Guia da Margem", "usefulness": 4,
         "notes": "Escrevendo em LaTeX? “Importar .bib” traz as referências do seu references.bib para a fila (pulando as que já existem), e “Exportar BibTeX (.bib)” devolve a biblioteca inteira em formato BibTeX, com DOI quando houver.\n\nNo terminal, sem subir o servidor: python3 biblioteca.py --import-bib references.bib e python3 biblioteca.py --export-bib biblioteca.bib.\n\nAssim a fila de leitura e a bibliografia do artigo nunca saem de sincronia.",
     },
-    {
-        "title": "Tutorial · Backup, GitHub e segurança da chave",
-        "authors": "Davi Lemos", "type": "Outro", "theme": "Tutorial",
-        "project": "Guia da Margem", "usefulness": 3,
-        "notes": "Seus dados vivem em biblioteca.db. Para backup, copie esse arquivo ou use “Exportar backup (JSON)”.\n\nPara publicar o código no GitHub, suba biblioteca.py, README.md, .gitignore e .env.example. O .gitignore já deixa de fora o biblioteca.db (sua biblioteca pessoal) e o .env (sua chave da API) — quem clonar roda python3 biblioteca.py e ganha a própria biblioteca, com este tutorial na fila.\n\nRegra de ouro: chave de API nunca vai dentro do código nem para o GitHub. Ela mora só no .env local ou na variável de ambiente.",
-        "ideas": "Terminou o tutorial? Exclua estes cards e monte sua fila de verdade. Boa leitura!",
-    },
 ]
 
 
