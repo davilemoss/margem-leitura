@@ -993,7 +993,7 @@ function render() {
 window.toggleAuthors = btn => {
   const el = btn.previousElementSibling;
   const open = el.classList.toggle("expanded");
-  btn.textContent = open ? "ler menos" : "ler mais";
+  btn.textContent = open ? "Ler menos" : "Ler mais";
 };
 async function api(path, method, body) {
   const r = await fetch(path, {method, headers:{"Content-Type":"application/json"}, body: body ? JSON.stringify(body) : undefined});
